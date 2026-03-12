@@ -740,8 +740,11 @@ namespace CleanSnakeGame.UI
         //}
 
         private readonly Queue<Direction> directionQueue = new Queue<Direction>();
+        // Prevent Too Much Inputs Enqueued
         private const int MAX_BUFFER = 2;
 
+        // Check Because If You Hold A Key And Then Hold Another One, The Movement Doesn't Really Work
+        private Keys lastKey = Keys.None;
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData == Keys.F11)
@@ -767,19 +770,23 @@ namespace CleanSnakeGame.UI
             {
                 case Keys.W:
                 case Keys.Up:
-                    EnqueueDirection(Direction.Up, Direction.Down);
+                    if (lastKey != keyData) EnqueueDirection(Direction.Up, Direction.Down);
+                    lastKey = keyData;
                     return true;
                 case Keys.S:
                 case Keys.Down:
-                    EnqueueDirection(Direction.Down, Direction.Up);
+                    if (lastKey != keyData) EnqueueDirection(Direction.Down, Direction.Up);
+                    lastKey = keyData;
                     return true;
                 case Keys.A:
                 case Keys.Left:
-                    EnqueueDirection(Direction.Left, Direction.Right);
+                    if (lastKey != keyData) EnqueueDirection(Direction.Left, Direction.Right);
+                    lastKey = keyData;
                     return true;
                 case Keys.D:
                 case Keys.Right:
-                    EnqueueDirection(Direction.Right, Direction.Left);
+                    if (lastKey != keyData) EnqueueDirection(Direction.Right, Direction.Left);
+                    lastKey = keyData;
                     return true;
                 case Keys.Space:
                     TogglePause();
